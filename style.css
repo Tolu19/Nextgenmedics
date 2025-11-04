@@ -1,0 +1,185 @@
+@import "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap";
+*{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+html {
+    /* to make mental math easier so 1rem= 10px */
+    font-size: 62.5%;
+    user-select: none;
+    scroll-behavior: smooth;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+}
+body {
+    font-family: "Montserrat", sans-serif;
+}
+section {
+    scroll-margin-top: 5rem;
+
+}
+.flexing {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    gap: 3rem;
+    align-items: center;
+}
+/* HEADER SECTION */
+header {
+    background: linear-gradient(135deg, #480ca8, #4cc9f0);
+    color: #fff;
+    padding: 2rem 3.5rem;
+    position: fixed;
+    width: 100vw; /*100% of viewport width*/
+    z-index: 9999;
+    height: auto;
+}
+header h1 {
+    font-size: 3.5rem;
+}
+header li {
+    list-style: none;
+}
+.mobile-header .menu-icon, .mobile-header .menu-content .close-icon {
+    display: none;
+}
+#booking {
+    background-color: #fc5185;
+    color: #fff;
+    padding: 1.5rem;
+    border-radius: 5px;
+}
+a {
+    color: #fff;
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+button {
+     -webkit-tap-highlight-color: transparent;}
+     button:focus, a:focus{
+        outline: none;
+     }
+/* Responsiveness for the header section */
+@media screen and (max-width: 900px) {
+   header {
+    padding: 2rem 2.5rem !important;
+   } 
+   .mobile-header {
+    flex-direction: row !important;
+   }
+   .mobile-header .menu-icon i {
+    color: #fff;
+   }
+   header.window-scroll .menu-icon i {
+color: #0c031b;
+   }
+   .mobile-header .menu-icon i,
+   .mobile-header .close-icon i{
+    font-size: 3.5rem;
+    cursor: pointer;
+   }
+   .mobile-header .menu-icon{
+    display: block !important;
+   }
+   .mobile-header .menu-content{
+    height: 0%;
+    width: 100%;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    background: #fffffff7;
+    overflow-y: scroll;
+    transition: height 0.4s ease;
+   }
+   .mobile-header #menu{
+    display: none;
+   }
+   .mobile-header #menu.active{
+    display: block;
+    height: 100%;
+   }
+   .mobile-header .menu-content .mobile-menu{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    display: flex;
+    gap: 3.5rem;
+    flex-direction: column !important;
+    padding-bottom: 2rem;
+   }
+   .mobile-header .menu-content .mobile-menu a{
+    color: #000 !important;
+   }
+   .mobile-header .menu-content .mobile-menu #booking{
+    background-color: #480ca8;
+    color: #fff !important;
+    transition: all 0.2s ease-in;
+   }
+   .mobile-header .menu-content .close-icon{
+    position: absolute;
+    display: block;
+    top: 2rem;
+    color: #000 !important;
+    right: 3rem;
+   }
+   .flexing{
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+   }
+}
+/* HERO & BANNER SECTION */
+main img{
+    width: 50%;
+    display: block;
+}
+main{
+    background: linear-gradient(135deg, #480ca8, #4cc9f0);
+padding: 10rem 3.5rem 0;
+color: #fff;
+}
+.intro{
+    width: 50%;
+    line-height: 1.5;
+}
+.intro h2{
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+.intro #nextgenmed{
+    font-size: inherit;
+display: inline;
+color: #fc5185;
+}
+.intro p{
+    font-size: 1.7rem;
+    margin-bottom: 1.5rem;
+}
+.intro button{
+    background-color: #fc5185;
+    color: #fff;
+    border: none;
+    font-family: inherit;
+    padding: 1.5rem;
+    font-size: 1.7rem;
+    cursor: pointer;
+    width: auto;
+    border-radius: 5px;
+    margin-top: 1.5rem;
+}
+/* Responsiveness of hero &banner section */
+@media screen and (max-width: 900px){
+  main img .intro{
+    width: 100%;
+  }  
+}
+/* ABOUT US SECTION */
