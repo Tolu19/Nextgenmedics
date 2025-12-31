@@ -29,6 +29,49 @@ section {
     gap: 3rem;
     align-items: center;
 }
+/* Special styles for sweet alert */
+.swal2-container {
+    z-index: 20000 !important;
+}
+
+.swal-popup {
+    font-size: 2rem !important;
+}
+
+.swal2-title {
+    font-size: 2.5rem !important;
+}
+
+.swal2.html-container {
+    font-size: 1.8rem !important;
+}
+.arrow-up {
+    position: fixed;
+    bottom: 4rem;
+    right: 4rem;
+    width: 5rem;
+    height: 5rem;
+    background-color: #480ca8;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    /* display: none;Hidden by default */
+    align-items: center;
+    justify-content: center;
+    z-index: 100%;
+    transition: background-color 0.3s ease-in-out;
+
+}
+.arrow-up:hover {
+    background-color: #fc5185;
+}
+.arrow-up:active {
+    transform: scale(0.95);
+}
+.arrow-up i {
+color: #fff;
+font-size: 2.4rem;
+}
 /* HEADER SECTION */
 header {
     background: linear-gradient(135deg, #480ca8, #4cc9f0);
@@ -47,6 +90,22 @@ header li {
 }
 .mobile-header .menu-icon, .mobile-header .menu-content .close-icon {
     display: none;
+}
+header.window-scroll{
+    background: #fff;
+}
+header.window-scroll h1,
+header.window-scroll a {
+    color: #0c031b;
+}
+header.window-scroll #booking{
+    background-color: #480ca8;
+    color: #fff;
+    transition: all 0.2s ease-in;
+}
+header.window-scroll #booking:hover {
+    background-color: #fc5185;
+    /* color:#fff; */
 }
 #booking {
     background-color: #fc5185;
@@ -178,8 +237,376 @@ color: #fc5185;
 }
 /* Responsiveness of hero &banner section */
 @media screen and (max-width: 900px){
-  main img .intro{
+  main {
+    padding: 10rem 2rem 0;
+  }
+    main img .intro{
     width: 100%;
   }  
 }
 /* ABOUT US SECTION */
+.bg {
+    background: rgba(76, 201, 240, 0.1);
+}
+.dim-dark-color {
+    color: rgba(12, 3, 27, 0.7);
+}
+.about-us{
+    flex-direction: row-reverse !important;
+}
+.padding {
+    padding: 5rem 3.5rem 0;
+}
+.about_us,
+.gallery,
+.services,
+.testimonials,
+.book_appointment {
+    width: 100%;
+}
+.about_us h2,
+.services h2,
+.testimonials h2,
+.gallery h2,
+.book_appointment h2 {
+   font-size: 3.5rem;
+   margin-bottom: 1.5rem; 
+}
+.about_us p,
+.services p {
+    font-size: 1.7rem;
+    line-height: 1.7;
+}
+.about_us #about_us_content {
+    width: 50%;
+}
+.about_us img {
+    display: inline-block;
+    width: 50%;
+    object-fit: cover;
+    height: 85vh;
+    border-radius: 10px;
+}
+/* Responsiveness of About Us Section */
+@media screen and (max-width: 900px) {
+  .about_us #about_us_content, 
+.about_us img {
+    width: 100%;
+} 
+.about_us {
+flex-direction: column !important;
+text-align: left;
+}
+.about_us h2 {
+    text-align: center;
+}
+.about_us img {
+    height: auto;
+}
+}
+
+/* services section*/
+.services h2,
+.gallery h2,
+.testimonials h2,
+.book_appointment h2 {
+    text-align: center;
+}
+.services > p {
+    font-size: 1.5rem;
+    text-align: center;
+}
+.services .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.services .container article {
+    background: linear-gradient(135deg, #480ca8, #4cc9f0);
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    display: flex;
+    box-shadow: 0 0 20px rgba(76, 201, 240, 0.5);
+    flex-direction: column;
+    gap: 1.5rem;
+    /* height: fit-content; */
+    transition: all 0.2s ease-in;
+}
+.services .container article:hover {
+    background: #fc5185;
+}
+.services .container article h3 {
+    font-size: 2rem;
+}
+.services .container article p {
+    font-size: 1.5rem;
+}
+/* Responsiveness of Services Section */
+@media screen and (max-width: 900px) {
+.about_us h2,
+.services h2,
+.testimonials h2,
+.gallery h2,
+.book_appointment h2 {
+    font-size: 2.8rem !important;
+}
+.padding{
+    padding: 5rem 2rem 0;
+}
+.services .container {
+    grid-template-columns: 1fr;
+}
+}
+/* GALLERY SECTION */
+.gallery .gallery-grid {
+    /* width: 100%; */
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    place-content: center;
+    place-items: center;
+    /* grid-template-rows: repeat(2, 1fr) */
+    gap: 1rem;
+}
+.gallery .gallery-grid #gallery-image-4 {
+    grid-column: span 2;
+    /* grid-column: span 2; */
+}
+/* Responsiveness of Gallery Section */
+@media screen and (max-width: 1110px) {
+    .gallery .gallery-grid {
+        grid-template-columns: repeat(2, auto);
+}
+.gallery .gallery-grid #gallery-image-1,
+.gallery .gallery-grid #gallery-image-2,
+.gallery .gallery-grid #gallery-image-3,
+.gallery .gallery-grid #gallery-image-5 {
+    grid-column: span 2;
+    width: 100%;
+}
+}
+
+@media screen and (max-width: 900px) {
+        .gallery .gallery-grid{
+            grid-template-columns: repeat(1, auto);
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+        }
+    }
+    /* TESTIMONIAL SECTION */
+    .testimonials {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .carousel-track {
+height: 100%;
+/* position: relative; */
+margin: auto;
+padding: 3.5rem;
+background: linear-gradient(135deg, #480ca8, #4cc9f0);
+    }
+    .testimonial {
+display: none;
+margin-top: 2rem;
+    }
+    .testimonial blockquote {
+        font-size: 1.8rem;
+        line-height: 1.6;
+        font-style: static;
+        padding: 2rem;
+        border-radius: 1rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+    .testimonial footer {
+        color: #f2f2f2;
+        font-size: 1.5rem;
+        margin-top: 1rem;
+        /* padding: 0.8rem 1.2rem;
+        position: absolute; 
+        bottom: 0;*/
+        /* width: 100%; */
+        text-align: center;
+    }
+    .fade {
+        animation-name: fade;
+        animation-duration: 1.5s;
+    }
+    @keyframes fade {
+        from{
+            opacity: 0.4;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    /* Responsiveness of the Testimonial Section */ 
+    @media screen and (max-width: 900px) {
+         .testimonials {
+            padding-left: 0.2rem;
+            padding-right: 0.2rem;
+         }
+         .testimonials h2{
+            padding-left: 2rem;
+            padding-right: 2rem;
+         }
+         .carousel-track{
+            padding: 1.5rem;
+         }
+         .testimonial blockquote {
+            padding: 1.5rem;
+         }
+    }
+    /* BOOK APPOINTMENT */
+    .book_appointment {
+        padding-bottom: 5rem;
+        width: 100%;
+    }
+    .book_appointment textarea {
+        resize: none;
+    }
+    .book_appointment .book-container {
+flex-direction: row-reverse;
+margin-top: 3rem;
+align-items: flex-start;
+    }
+    .book_appointment .form-container {
+        width: 50%;
+    }
+    .book_appointment img {
+        width: 50%;
+        border-radius: 10px;
+        object-fit: cover;
+        /* height: 100vh; */
+    }
+    .book_appointment label {
+        font-size: 1.7rem;
+        color: #0c031bcf;
+    }
+    input[type="text"],
+    input[type="email"], 
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    textarea {
+        font-family: 'Montserrat', sans-serif;
+        width: 100%;
+        padding: 1.2rem;
+        border: 1px solid #ccc;
+        border-radius: 0.5rem;
+        margin-top: 0.6rem;
+        margin-bottom: 1.6rem;
+        resize: vertical;
+        font-size: 1.45rem;
+    }
+    input[type="submit"] {
+        font-family: 'Montserrat', sans-serif;
+        background-color: #480ca8;
+        color: white;
+        padding: 1.2rem 2rem;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-size: 1.7rem;
+        transition: all 0.2s ease-in;
+    }
+    input[type="submit"]:hover {
+        background-color: #fc5185;
+    }
+    /* Responsiveness of the Book Appointment Section */ 
+   @media screen and (max-width: 900px){
+    .book_appointment .book-container {
+        flex-direction: column !important;
+        text-align: left;
+        gap: 3rem;
+        margin-top: 2rem;
+        padding-bottom: 3rem;
+    }
+    .book_appointment .form-container,
+.book_appointment img{
+    width: 100%;
+} 
+  input[type="date"], 
+  input[type="time"] {
+    width: 50%;
+    display: block;
+  } 
+}
+/* FOOTER SECTION */
+.footer {
+    background: #0c031b;
+    color: #fff;
+    padding: 5rem 3.5rem;
+}
+.footer .first a {
+    color: #fc5185;
+}
+.footer--content {
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: flex-start;
+flex-wrap: wrap;
+}
+.second a,
+.third a {
+    transition: all 0.2 ease-in;
+}
+.second a:hover,
+.third a {
+    /* text-decoration: underline; */
+    color: #fc5185;
+}
+.footer li {
+    list-style: none;
+    font-size: 1.3rem;
+    /* margin-top: 1.2rem;
+    margin-right: 2.3rem; */
+    padding: 1rem;
+}
+.fourth .icon {
+    font-size: 2.5rem;
+    cursor: pointer;
+    margin-left: 3rem;
+    transition: all 0.2s ease-in-out;
+}
+.footer p {
+    font-size: 1.2rem;
+    margin-top: 10rem;
+}
+ /* Responsiveness of the Footer Section */ 
+@media screen and (max-width: 1110px){
+.footer--column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 5rem;
+}
+.footer--column .icons {
+    margin-top: 6rem;
+}
+.footer--column .icon {
+    font-size: 3rem;
+}
+.footer--column .first {
+    width: 100%;
+}
+.footer--column li{
+    font-size: 1.65rem;
+}
+.footer--column p {
+    font-size: 1.6rem;
+    text-align: center;
+}
+.footer--column .fourth {
+    text-align: center;
+    width: 100%;
+}
+}

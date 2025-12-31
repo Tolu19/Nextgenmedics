@@ -1,0 +1,1 @@
+Welcome to the landing page of NextGenMedics Clinic... do well to book your appointment with us!

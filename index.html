@@ -4,43 +4,59 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NGM Clinic</title>
+    <link rel="icon" href="./images/ngmc.jpg" type="image/png" />
+    <link rel="stylesheet" href="./style.css" />
+  <!-- Animate On Scroll -->
+   <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <!-- Font Awesome Icons -->
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
+    <!-- SweetAlert2 CSS and JS -->
+     <link 
+      href="https://cdn.jsdelivr.net/nps/sweetalert2@11/dist/sweetalert2.min.css"
+      rel="stylesheet"
+      />
+      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </head>
+   <body>
+    <!-- Scroll to top button -->
+     <button class="arrow-up" id="scrollTopBtn" title="Back to top">
+      <i class="fas fa-arrow-up"></i>
+
+     </button>
     <!-- header section -->
     <header class="flexing mobile-header">
       <a href="#"><h1>NGMC</h1></a>
       <!-- Mobile menu icon -->
-      <div class="menu-icon">
+      <div class="menu-icon" id="openBtn">
         <i class="fas fa-bars"></i>
       </div>
       <!-- Overlay menu -->
 
       <div class="menu-content" id="menu">
-        <div class="close-icon">
+        <div class="close-icon" id="closeBtn">
           <i class="fas fa-times"></i>
         </div>
 
         <nav>
-          <ul class="flexing">
+          <ul class="flexing mobile-menu">
             <li><a href="#">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#services ">Services</a></li>
             <li><a href="#gallery">Gallery </a></li>
-            <li><a href="#testimonial">Testimonials</a></li>
-            <li><a id="booking" href="#bookappointments">Book Appointment</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li>
+              <a id="booking" href="#book_appointment">Book Appointment</a>
+            </li>
           </ul>
         </nav>
       </div>
     </header>
     <!-- hero & banner section -->
     <main class="flexing">
-      <section class="intro">
+      <section class="intro" data-aos="fade-right">
         <h2>
           Welcome To
           <p id="nextgenmed">Next Gen Medics</p>
@@ -49,12 +65,13 @@
         <p>Providing support to ensure healthy pregnancies</p>
         <a href="#book appointment"><button>Book Appointment</button></a>
       </section>
-      <img src="./images/banner.svg" alt="Banner Image" />
+      <img src="./images/banner.svg" alt="Banner Image" data-aos="fade-down"/>
+
     </main>
     <!-- About Us Section -->
-    <section>
-      <article>
-        <aside>
+    <section id="about">
+      <article class="flexing bg about_us padding dim-dark-color">
+        <aside id="about_us_content">
           <h2>About Us</h2>
           <p>
             At NextGen Medics Clinic, we are dedicated to supporting women and
@@ -72,20 +89,20 @@
             a time.
           </p>
         </aside>
-        <img src="" alt="Pregnant woman belly" />
+        <img src="/images/about_us.jpg" alt="Pregnant woman belly" />
       </article>
     </section>
     <!-- services section -->
-    <section>
-      <div>
+    <section id="services">
+      <div class="bg padding dim-dark-color services">
         <h2>Our Services</h2>
         <p>
           At NextGen Medics Clinic, we provide comprehensive care and convenient
           support to make your pregnancy journey smooth and reassuring.
         </p>
-        <div>
+        <div class="container">
           <!-- first article -->
-          <article>
+          <article data-aos="fade-up">
             <h3>Qualified Doctors</h3>
             <p>
               Our experienced medical team offers expert guidance and
@@ -93,7 +110,7 @@
             </p>
           </article>
           <!-- second article -->
-          <article>
+          <article data-aos="fade-up">
             <h3>Private Support</h3>
             <p>
               We ensure a confidential and comfortable environment where you
@@ -101,7 +118,7 @@
             </p>
           </article>
           <!-- third article -->
-          <article>
+          <article data-aos="fade-up">
             <h3>24/7 Service</h3>
             <p>
               Around-the-clock assistance for urgent questions or care, because
@@ -109,7 +126,7 @@
             </p>
           </article>
           <!-- fourth article -->
-          <article>
+          <article data-aos="fade-up">
             <h3>Online Booking</h3>
             <p>
               Schedule visits easily through our user-friendly online platform.
@@ -120,27 +137,41 @@
       </div>
     </section>
     <!-- gallery section -->
-    <section>
-      <div>
+    <section id="gallery">
+      <div class="gallery padding bg dim-dark-color">
         <h2>Gallery</h2>
-        <div>
-          <img src="./images/gallery/1.jpg " alt="gallery image 1" /><img
+        <div class="gallery-grid">
+          <img
+            src="./images/gallery/1.jpg "
+            alt="gallery image 1"
+            id="gallery-image-1" data-aos="zoom-in"
+          /><img
             src="./images/gallery/2.jpg"
             alt="gallery image 2"
-          /><img src="./images/gallery/3.jpg" alt="gallery image 3" /><img
+            id="gallery-image-2" data-aos="zoom-in"
+          /><img
+            src="./images/gallery/3.jpg"
+            alt="gallery image 3"
+            id="gallery-image-3" data-aos="zoom-in"
+          /><img
             src="./images/gallery/4.jpg"
             alt="gallery image 4"
-          /><img src="./images/gallery/5.jpg" alt="gallery image 5" />
+            id="gallery-image-4" data-aos="zoom-in"
+          /><img
+            src="./images/gallery/5.jpg"
+            alt="gallery image 5"
+            id="gallery-image-5" data-aos="zoom-in"
+          />
         </div>
       </div>
     </section>
     <!-- testimonials sections -->
-    <section>
-      <div>
+    <section id="testimonials">
+      <div class="bg dim-dark-color padding testimonials">
         <h2>What Our Patient Say</h2>
-        <div>
+        <div class="carousel-track">
           <!-- first testimonial -->
-          <div>
+          <div class="testimonial fade">
             <blockquote>
               "NextGen Medics Clinic made my first pregnancy journey
               stress-free. The doctors explained every step and always reassured
@@ -149,7 +180,7 @@
             </blockquote>
           </div>
           <!-- second testimonial -->
-          <div>
+          <div class="testimonial fade">
             <blockquote>
               “My wife and I are grateful for the private support we received.
               The team was professional yet warm, and their 24/7 availability
@@ -158,7 +189,7 @@
             </blockquote>
           </div>
           <!-- third testimonial -->
-          <div>
+          <div class="testimonial fade">
             <blockquote>
               “As a first-time mom, I had many questions. The online booking and
               flexible appointments made it easy for me to keep up with my
@@ -167,7 +198,7 @@
             </blockquote>
           </div>
           <!-- fourth testimonial -->
-          <div>
+          <div class="testimonial fade">
             <blockquote>
               “The clinic combines modern facilities with genuine compassion.
               From the reception to the doctors, everyone treated us like
@@ -176,7 +207,7 @@
             </blockquote>
           </div>
           <!-- fifth testimonial -->
-          <div>
+          <div class="testimonial fade">
             <blockquote>
               “I recommend NextGen Medics to every expectant mother. Their
               guidance and follow-up even after delivery showed how much they
@@ -188,23 +219,23 @@
       </div>
     </section>
     <!-- Book Appointment section -->
-    <section>
-      <div>
+    <section id="book_appointment">
+      <div class="book_appointment padding dim-dark-color bg">
         <h2>Book Appointment</h2>
-        <div>
-          <div>
-            <form>
-              <label for="first-name">First Name</label>
+        <div class="flexing book-container">
+          <div class="form-container">
+            <form id="form">
+              <label for="fname">First Name</label>
               <input
                 type="text"
-                id="first-name"
+                id="fname"
                 name="first-name"
                 placeholder="Your first name..."
               />
-              <label for="last-name">Last Name</label>
+              <label for="lname">Last Name</label>
               <input
                 type="text"
-                id="last-name"
+                id="lname"
                 name="last-name"
                 placeholder="Your last name..."
               />
@@ -215,10 +246,10 @@
                 name="email"
                 placeholder="Your email..."
               />
-              <label for="phone-number">Phone Number</label>
+              <label for="phonenumber">Phone Number</label>
               <input
                 type="number"
-                id="phone-number"
+                id="phonenumber"
                 name="phone-number"
                 placeholder="Your phone-number..."
               />
@@ -241,44 +272,58 @@
                 name="reason"
                 id="reason"
                 placeholder="Let us know why you're booking this appointment..."
+                style="height: 200px ;"
               ></textarea>
               <input value="Book Appointment Now &rarr;" type="submit" />
             </form>
           </div>
-          <!-- <img src="./images/booking.jpg" alt="Calendar Image" /> -->
+          <img
+            src="./images/booking.jpg"
+            alt="Calendar Image"
+            data-aos="zoom-in"
+          />
         </div>
       </div>
     </section>
     <!-- footer section -->
-    <footer>
-      <div>
-        <div>
+    <footer class="footer">
+      <div class="footer--content footer--column">
+        <div data-aos="fade-up" class="first">
           <a href="#"><h1>NGMC</h1></a>
         </div>
-        <div>
+        <div class="second">
           <ul>
             <li><a href="#">Home</a></li>
-            <li><a href="#aboutus">About Us</a></li>
+            <li><a href="#about">About Us</a></li>
             <li><a href="#services">Services</a></li>
           </ul>
         </div>
-        <div>
+        <div class="third">
           <ul>
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
-            <li><a href="#bookappointment">Book Appointment</a></li>
+            <li><a href="#book_appointment">Book Appointment</a></li>
           </ul>
         </div>
-        <div>
-          <div>
-            <a href=""><i class="fa-brands fa-linkedin icon"></i></a
-            ><a href=""><i class="fa-brands fa-x-twitter icon"></i> </a
-            ><a href=""> <i class="fa-brands fa-instagram icon"></i></a>
+        <div class="fourth">
+          <div class="icons" data-aos="fade-up">
+            <a href="https://www.linkedin.com/company/nextgenmedics/"
+            target="_blank"><i class="fa-brands fa-linkedin icon"></i></a
+            ><a href="https://x.com/nextgenmedics"
+            target="_blank"><i class="fa-brands fa-x-twitter icon"></i> </a
+            ><a href="https://www.instagram.com/thenextgenmedics"
+            target="_blank"> <i class="fa-brands fa-instagram icon"></i></a>
           </div>
           <p>&copy; Copyright 2025 NGMC. All rights reserved.</p>
         </div>
       </div>
     </footer>
+    <!-- JS Script file -->
     <script src="./script.js"></script>
+  <!-- Animate on Scroll -->
+   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
   </body>
 </html>
